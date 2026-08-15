@@ -290,7 +290,7 @@ section:not(.lead) h1 {
     right: 24px;
     width: 84px;
     height: 32px;
-    background-image: url('../recursos/imagenes/logo-fic.png');
+    background-image: url('recursos/imagenes/logo-fic.png');
     background-repeat: no-repeat;
     background-position: right center;
     background-size: contain;
