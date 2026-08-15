@@ -1,0 +1,10 @@
+<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="260" cy="190" r="140" fill="#0a3161" fill-opacity="0.18" stroke="#0a3161" stroke-width="3"/>
+    <circle cx="400" cy="190" r="140" fill="#c9a227" fill-opacity="0.25" stroke="#c9a227" stroke-width="3"/>
+    <text x="170" y="110" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#0a3161">Grupo A</text>
+    <text x="440" y="110" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700" fill="#8a6d1a">Grupo B</text>
+    <text x="330" y="195" font-family="Segoe UI, sans-serif" font-size="16" fill="#212529" text-anchor="middle">elementos</text>
+    <text x="330" y="218" font-family="Segoe UI, sans-serif" font-size="16" fill="#212529" text-anchor="middle">compartidos</text>
+    <text x="195" y="195" font-family="Segoe UI, sans-serif" font-size="15" fill="#0a3161" text-anchor="middle">solo en A</text>
+    <text x="470" y="195" font-family="Segoe UI, sans-serif" font-size="15" fill="#8a6d1a" text-anchor="middle">solo en B</text>
+  </svg>
