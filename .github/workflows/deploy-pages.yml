@@ -1,0 +1,74 @@
+name: Publicar Curso de Inducción en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:      # permite ejecutarlo manualmente desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar marp-cli
+        run: npm install -g @marp-team/marp-cli
+
+      - name: Compilar las presentaciones
+        run: |
+          mkdir -p _site
+          marp --html --allow-local-files --theme plantillas/tema-uas.css \
+            material/00_presentacion_general.md \
+            -o _site/00_presentacion_general.html
+
+          marp --html --allow-local-files --theme plantillas/tema-uas.css \
+            material/modulo01_pensamiento_logico_organizacion.md \
+            -o _site/modulo01_pensamiento_logico_organizacion.html
+
+          marp --html --allow-local-files --theme plantillas/tema-uas.css \
+            material/modulo02_algoritmos_representacion.md \
+            -o _site/modulo02_algoritmos_representacion.html
+
+          marp --html --allow-local-files --theme plantillas/tema-uas.css \
+            material/modulo03_infraestructura_sistemas_conectividad.md \
+            -o _site/modulo03_infraestructura_sistemas_conectividad.html
+
+          marp --html --allow-local-files --theme plantillas/tema-uas.css \
+            material/modulo04_etica_vocabulario_integracion.md \
+            -o _site/modulo04_etica_vocabulario_integracion.html
+
+      - name: Copiar página índice y logos
+        run: |
+          cp site/index.html _site/index.html
+          cp -r site/assets _site/assets
+
+      - name: Preparar artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
