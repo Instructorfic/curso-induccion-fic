@@ -58,6 +58,9 @@ jobs:
           mkdir -p _site/recursos/imagenes
           cp -r recursos/imagenes/. _site/recursos/imagenes/
 
+      - name: Configurar dominio personalizado
+        run: echo "cursoinduccionfic.softwarelab.com.mx" > _site/CNAME
+
       - name: Preparar artefacto de Pages
         uses: actions/upload-pages-artifact@v3
         with:
