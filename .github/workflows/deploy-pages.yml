@@ -3,7 +3,7 @@ name: Publicar Curso de Inducción en GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:      # permite ejecutarlo manualmente desde la pestaña Actions
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,8 +33,8 @@ jobs:
         run: |
           mkdir -p _site
           marp --html --allow-local-files --theme plantillas/tema-uas.css \
-            material/00_presentacion_general.md \
-            -o _site/00_presentacion_general.html
+            material/modulo00_presentacion_general.md \
+            -o _site/modulo00_presentacion_general.html
 
           marp --html --allow-local-files --theme plantillas/tema-uas.css \
             material/modulo01_pensamiento_logico_organizacion.md \
@@ -52,10 +52,11 @@ jobs:
             material/modulo04_etica_vocabulario_integracion.md \
             -o _site/modulo04_etica_vocabulario_integracion.html
 
-      - name: Copiar página índice y logos
+      - name: Copiar página índice e imágenes (logos)
         run: |
-          cp site/index.html _site/index.html
-          cp -r site/assets _site/assets
+          cp sitio-curso/index.html _site/index.html
+          mkdir -p _site/recursos/imagenes
+          cp -r recursos/imagenes/. _site/recursos/imagenes/
 
       - name: Preparar artefacto de Pages
         uses: actions/upload-pages-artifact@v3
